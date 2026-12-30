@@ -1,0 +1,6 @@
+power <- read.table("household_power_consumption.txt", header = TRUE, sep = ";", na.strings = "?")
+power <- subset(power, Date %in% c("1/2/2007", "2/2/2007"))
+power$DateTime <- as.POSIXct(paste(power$Date, power$Time), format = "%d/%m/%Y %H:%M:%S")
+png("plot2.png", 480, 480)
+plot(power$DateTime, power$Global_active_power, type = "l", xlab = "", ylab = "Global Active Power (kilowatts)")
+dev.off()
